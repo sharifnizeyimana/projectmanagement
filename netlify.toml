@@ -1,0 +1,39 @@
+# Netlify configuration for Project Command Center
+
+[build]
+  # Build command
+  command = "npm run build"
+  
+  # Directory to deploy (Vite output)
+  publish = "dist"
+  
+  # Node version
+  [build.environment]
+    NODE_VERSION = "18"
+
+# Redirect rules for single-page application (React Router)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment variables (configure in Netlify dashboard)
+# VITE_BACKEND=json
+# VITE_API_URL=https://your-api-url.com
+# VITE_SUPABASE_URL=https://your-project.supabase.co
+# VITE_SUPABASE_ANON_KEY=your-anon-key
+
+# Headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
